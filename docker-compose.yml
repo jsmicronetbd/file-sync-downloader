@@ -1,0 +1,41 @@
+services:
+  app:
+    build:
+      args:
+        GITHUB_TOKEN: $GITHUB_TOKEN
+      context: .
+      dockerfile: ./Dockerfile
+    restart: on-failure
+    env_file:
+      - .env
+    volumes:
+      - storage-intakes:/app/storage/Intakes - Unconverted
+      - storage-matters:/app/storage/Matters
+      - storage-intakes-pip:/app/storage/PIP Arb Intakes - Unconverted
+      - storage-matters-pip:/app/storage/PIP Arb Matters
+
+volumes:
+  storage-intakes:
+    driver: local
+    driver_opts:
+      type: ${VOLUME_INTAKES_DRIVER_TYPE}
+      device: ${VOLUME_INTAKES_DRIVER_PATH}
+      o: ${VOLUME_INTAKES_DRIVER_OPTS}
+  storage-matters:
+    driver: local
+    driver_opts:
+      type: ${VOLUME_MATTERS_DRIVER_TYPE}
+      device: ${VOLUME_MATTERS_DRIVER_PATH}
+      o: ${VOLUME_MATTERS_DRIVER_OPTS}
+  storage-intakes-pip:
+    driver: local
+    driver_opts:
+      type: ${VOLUME_INTAKES_PIP_DRIVER_TYPE}
+      device: ${VOLUME_INTAKES_PIP_DRIVER_PATH}
+      o: ${VOLUME_INTAKES_PIP_DRIVER_OPTS}
+  storage-matters-pip:
+    driver: local
+    driver_opts:
+      type: ${VOLUME_MATTERS_PIP_DRIVER_TYPE}
+      device: ${VOLUME_MATTERS_PIP_DRIVER_PATH}
+      o: ${VOLUME_MATTERS_PIP_DRIVER_OPTS}

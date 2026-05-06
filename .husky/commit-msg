@@ -1,0 +1,2 @@
+echo "Validating commit message"
+node node_modules/@commitlint/cli/lib/cli.js --edit $1
